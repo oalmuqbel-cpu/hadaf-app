@@ -3,14 +3,20 @@
 # Needs one repository secret: EXPO_TOKEN. Signing keys stay in the Expo account.
 name: iOS build and TestFlight upload
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: macOS runner (use the Intel one when Apple silicon runners are out of capacity)
+        type: choice
+        options: [macos-26, macos-26-intel]
+        default: macos-26
 permissions:
   contents: read
 concurrency: ios-release
 jobs:
   ios:
-    runs-on: macos-26
-    timeout-minutes: 60   # caps the use of the free monthly allowance
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 120   # caps the use of the free monthly allowance
     env:
       EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
     steps:
