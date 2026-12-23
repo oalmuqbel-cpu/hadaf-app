@@ -1,0 +1,18 @@
+# Runs only when started by hand. Shows whether Expo's own workflow added the last upload to TestFlight "Public".
+name: TestFlight Public status
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npx eas-cli@latest workflow:runs --limit 10 --json 2>/dev/null | jq -r '.[] | [.startedAt, .status, .workflowFileName, .trigger, .id] | @tsv'

@@ -17,13 +17,17 @@ jobs:
   ios:
     runs-on: ${{ inputs.runner }}
     timeout-minutes: 120   # caps the use of the free monthly allowance
+    defaults:
+      run: { shell: bash }   # turns on pipefail
     env:
       EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+      # Logs of a public repository are public: drop lines that show the Apple account name or team.
+      PRIVATE_LINES: 'Apple Team|Team ID|iPhone Distribution|Apple Distribution|Serial Number|Developer Portal ID|Fingerprint = |\([A-Z0-9]{10}\)|DEVELOPMENT_TEAM'
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v6
         with: { node-version: 24, cache: npm }
       - run: npm ci
       - run: npm test && npm run typecheck
-      - run: npx eas-cli@latest build --platform ios --profile production --local --non-interactive --output app.ipa
-      - run: npx eas-cli@latest submit --platform ios --profile production --path app.ipa --non-interactive
+      - run: npx eas-cli@latest build --platform ios --profile production --local --non-interactive --output app.ipa 2>&1 | grep --line-buffered -vE "$PRIVATE_LINES"
+      - run: npx eas-cli@latest submit --platform ios --profile production --path app.ipa --non-interactive 2>&1 | grep --line-buffered -vE "$PRIVATE_LINES"
