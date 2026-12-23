@@ -1,0 +1,21 @@
+name: Add uploaded build to TestFlight Public
+
+# Runs by itself when App Store Connect reports a finished build upload.
+# Needs the App Store Connect connection in the Expo dashboard:
+# Project settings > General > Connections.
+
+on:
+  app_store_connect:
+    build_upload:
+      states:
+        - complete
+
+jobs:
+  testflight_public:
+    name: Distribute to TestFlight Public
+    type: testflight
+    params:
+      asc_build_id: ${{ app_store_connect.build_upload.build.id }}
+      external_groups: ['Public']
+      changelog: "تحديث جديد من هدف - New Hadaf update"
+      submit_beta_review: true

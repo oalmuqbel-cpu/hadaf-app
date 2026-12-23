@@ -1,0 +1,23 @@
+# Runs only when started by hand from the Actions tab.
+# Builds iOS on a GitHub macOS runner (not on Expo's servers) and uploads it to App Store Connect.
+# Needs one repository secret: EXPO_TOKEN. Signing keys stay in the Expo account.
+name: iOS build and TestFlight upload
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency: ios-release
+jobs:
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 60   # caps the use of the free monthly allowance
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm test && npm run typecheck
+      - run: npx eas-cli@latest build --platform ios --profile production --local --non-interactive --output app.ipa
+      - run: npx eas-cli@latest submit --platform ios --profile production --path app.ipa --non-interactive
