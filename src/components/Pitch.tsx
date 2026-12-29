@@ -70,7 +70,7 @@ const styles = StyleSheet.create({
   boxTop: { position: "absolute", top: 8, left: "28%", right: "28%", height: "11%", borderWidth: 1.5, borderTopWidth: 0 },
   boxBottom: { position: "absolute", bottom: 8, left: "28%", right: "28%", height: "11%", borderWidth: 1.5, borderBottomWidth: 0 },
   row: { flexDirection: "row", justifyContent: "space-evenly", paddingHorizontal: 6 },
-  chipWrap: { width: 72, alignItems: "center" },
+  chipWrap: { width: 72, flexShrink: 1, alignItems: "center" },
   shirt: { width: 40, height: 40, borderRadius: 12, alignItems: "center", justifyContent: "center", borderWidth: 1 },
   shirtText: { fontSize: 11, fontWeight: "900", letterSpacing: 0.3 },
   label: { marginTop: 4, width: "100%", borderRadius: 8, overflow: "hidden", alignItems: "center" },

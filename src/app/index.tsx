@@ -4,9 +4,10 @@ import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, 
 import { SafeAreaView } from "react-native-safe-area-context";
 import { SourcesCard } from "../components/Sources.tsx";
 import { Brand, Card, LiveStamp, TopControls } from "../components/ui.tsx";
-import { importTeam } from "../engine/fplApi.ts";
+import { chooseChips, importTeam } from "../engine/fplApi.ts";
 import { formatWhen } from "../engine/gameweek.ts";
 import { analyse } from "../engine/analyse.ts";
+import { fetchBootstrap } from "../engine/playerDetail.ts";
 import type { Chip } from "../engine/types.ts";
 import { useApp } from "../store.tsx";
 import { useTheme } from "../theme.ts";
@@ -39,9 +40,9 @@ export default function Home() {
       // Never analyse on old injury news: no live flags, no advice.
       const fresh = await refresh();
       if (fresh.mode === "unavailable") return;
-      const team = await importTeam(id, fresh.gameweek);
+      const team = await importTeam(id, fresh.gameweek, fetch, (await fetchBootstrap()).elements);
       team.freeTransfers = ft;
-      team.chips = chips;
+      Object.assign(team, chooseChips(chips, team.chipsLeft));
       saveTeamId(String(id));
       setTeam(team);
       await new Promise((r) => setTimeout(r, 30)); // let the spinner paint before the search
@@ -122,7 +123,6 @@ export default function Home() {
               );
             })}
           </View>
-          {(chips.includes("wildcard") || chips.includes("freehit")) && <Text style={{ color: th.muted, fontSize: 12, textAlign: align }}>{t.chipLater}</Text>}
         </Card>
 
         <Pressable onPress={onAnalyse} disabled={busy || unavailable} style={({ pressed }) => [styles.cta, { backgroundColor: unavailable ? th.muted : th.accent, opacity: busy || pressed ? 0.85 : 1, shadowColor: th.accent }]}>

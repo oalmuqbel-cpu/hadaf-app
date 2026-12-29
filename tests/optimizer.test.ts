@@ -49,14 +49,6 @@ test("a hit is only taken when the gain covers 4 points", () => {
   if (r.transfers.length) assert.ok(r.chosen.hitCost === 4 * r.transfers.length && r.chosen.vsNone > r.rollValue);
 });
 
-test("bench boost advice lists bench points for every gameweek", () => {
-  const r = recommend({ playerIds: squad.playerIds, bank: squad.bank, freeTransfers: 1, chips: ["benchboost", "triplecaptain"] }, preds.players);
-  const bb = r.chipAdvice.find((c) => c.chip === "benchboost")!;
-  assert.equal(bb.valueByGw.length, r.gameweeks.length);
-  assert.equal(bb.valueByGw[bb.bestIndex], Math.max(...bb.valueByGw));
-  assert.ok(r.chipAdvice.some((c) => c.chip === "triplecaptain"));
-});
-
 test("club limit enforced on a constructed squad", () => {
   // Hand-built small universe (NOT real data): 4 players of club A available as upgrades.
   const mk = (id: number, team: string, position: PlayerPrediction["position"], xp: number, price = 5): PlayerPrediction =>

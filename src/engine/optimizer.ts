@@ -1,5 +1,5 @@
 import type {
-  CaptainOption, ChipAdvice, Lineup, Plan, PlayerPrediction, Position, Recommendation, SquadInput, Transfer,
+  CaptainOption, Lineup, Plan, PlayerPrediction, Position, Recommendation, SquadInput, Transfer,
 } from "./types.ts";
 
 export const SQUAD_LIMITS: Record<Position, number> = { GK: 2, DEF: 5, MID: 5, FWD: 3 };
@@ -146,17 +146,6 @@ export function recommend(squad: SquadInput, players: PlayerPrediction[], opts: 
   const captainOptions: CaptainOption[] = [...lineup.starters]
     .sort((a, b) => xpAt(idx.get(b)) - xpAt(idx.get(a))).slice(0, 5).map((id) => ({ id, xp: xpAt(idx.get(id)) }));
 
-  const chips = new Set(squad.chips ?? []);
-  const chipAdvice: ChipAdvice[] = [];
-  if (chips.has("benchboost")) {
-    const v = Array.from({ length: H }, (_, k) => sum(bestLineup(finalIds, idx, k, false).bench.map((id) => xpAt(idx.get(id), k))));
-    chipAdvice.push({ chip: "benchboost", valueByGw: v, bestIndex: v.indexOf(Math.max(...v)) });
-  }
-  if (chips.has("triplecaptain")) {
-    const v = Array.from({ length: H }, (_, k) => { const l = bestLineup(finalIds, idx, k, true); return xpAt(idx.get(l.captain), k); });
-    chipAdvice.push({ chip: "triplecaptain", valueByGw: v, bestIndex: v.indexOf(Math.max(...v)) });
-  }
-
   const risks: string[] = [];
   // A new signing gets its warnings even when it starts on the bench.
   for (const id of new Set([...lineup.starters, ...chosen.transfers.map((t) => t.in)])) {
@@ -172,6 +161,6 @@ export function recommend(squad: SquadInput, players: PlayerPrediction[], opts: 
   return {
     gameweeks: Array.from({ length: H }, (_, k) => k),
     plans, chosen, transfers: chosen.transfers, hitCost: chosen.hitCost, netGain: chosen.vsNone,
-    bankAfter: chosen.bankAfter, lineup, captainOptions, chipAdvice, risks, rollValue,
+    bankAfter: chosen.bankAfter, lineup, captainOptions, chipAdvice: [], risks, rollValue,
   };
 }

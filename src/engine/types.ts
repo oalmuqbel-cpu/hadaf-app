@@ -72,6 +72,7 @@ export interface SquadInput {
   bank: number;          // millions
   freeTransfers: number; // 0..5
   chips?: Chip[];        // chips the user says are still available
+  buyPrices?: Record<number, number>; // millions paid per player; missing = unknown, sold at the current price
 }
 
 export interface Lineup {
@@ -100,8 +101,12 @@ export interface CaptainOption { id: number; xp: number; }
 
 export interface ChipAdvice {
   chip: Chip;
-  valueByGw: number[];   // bench points (bench boost) or captain's extra points (triple captain)
-  bestIndex: number;     // index into gameweeks
+  valueByGw: number[];      // points gained by playing it in each gameweek it is still valid for
+  bestIndex: number | null; // index into gameweeks; null = no gameweek left (one chip per gameweek)
+  untilGw: number;          // last gameweek the chip can be played in
+  close: boolean;           // another gameweek is nearly as good
+  windowCovered: boolean;   // the predictions reach untilGw, so no later gameweek is unseen
+  lineup?: Lineup;          // free hit / wildcard: suggested squad for the best gameweek
 }
 
 export interface Recommendation {
@@ -114,7 +119,7 @@ export interface Recommendation {
   bankAfter: number;
   lineup: Lineup;        // next gameweek lineup of the chosen squad (captain included)
   captainOptions: CaptainOption[]; // top 5 starters by next-GW xp
-  chipAdvice: ChipAdvice[];
+  chipAdvice: ChipAdvice[]; // filled by withChipAdvice (chips.ts)
   risks: string[];
   rollValue: number;
 }
