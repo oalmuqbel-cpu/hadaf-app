@@ -39,3 +39,11 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# prediction model: downloaded or generated on each run
+__pycache__/
+.pytest_cache/
+/model/data/raw/
+/model/data/live/
+/model/data/snapshots/
+/model/prediction_log/

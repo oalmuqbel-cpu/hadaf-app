@@ -1,0 +1,2018 @@
+{
+ "gw": 18,
+ "collected": "2026-12-29T02:50:00Z",
+ "trackers": {
+  "ffs": {
+   "ARS": [
+    [
+     "Saka",
+     0,
+     "2027-01-02",
+     "2026-12-23"
+    ]
+   ],
+   "AVL": [
+    [
+     "Alysson",
+     75,
+     "2026-12-30",
+     "2026-12-26"
+    ],
+    [
+     "Gomes",
+     0,
+     "2027-01-02",
+     "2026-12-22"
+    ],
+    [
+     "Goretzka",
+     0,
+     "2027-01-16",
+     "2026-12-18"
+    ],
+    [
+     "Onana",
+     0,
+     "2027-04-01",
+     "2026-07-21"
+    ],
+    [
+     "Lindelöf",
+     0,
+     "2026-12-30",
+     "2026-12-25"
+    ]
+   ],
+   "BOU": [
+    [
+     "Sanchez",
+     0,
+     "2027-02-20",
+     "2026-11-20"
+    ],
+    [
+     "Tóth.A",
+     0,
+     null,
+     "2026-11-04"
+    ],
+    [
+     "Truffert",
+     0,
+     "2027-01-02",
+     "2026-12-26"
+    ]
+   ],
+   "BRE": [
+    [
+     "Collins",
+     0,
+     null,
+     "2026-12-23"
+    ],
+    [
+     "Henry",
+     0,
+     null,
+     "2026-12-23"
+    ],
+    [
+     "Hickey",
+     0,
+     null,
+     "2026-12-23"
+    ],
+    [
+     "Schuster",
+     0,
+     null,
+     "2026-12-18"
+    ],
+    [
+     "Wilson",
+     0,
+     null,
+     "2026-12-04"
+    ]
+   ],
+   "BHA": [
+    [
+     "Dunk",
+     0,
+     "2027-01-05",
+     "2026-12-23"
+    ],
+    [
+     "Ferguson",
+     0,
+     null,
+     "2026-10-09"
+    ],
+    [
+     "Mitoma",
+     0,
+     "2027-01-18",
+     "2026-12-28"
+    ],
+    [
+     "Tzimas",
+     50,
+     "2026-12-29",
+     "2026-12-26"
+    ],
+    [
+     "Yalcouyé",
+     0,
+     "2027-01-18",
+     "2026-11-25"
+    ],
+    [
+     "Yohanna",
+     0,
+     null,
+     "2026-11-20"
+    ]
+   ],
+   "CHE": [
+    [
+     "Anselmino",
+     0,
+     null,
+     "2026-12-04"
+    ],
+    [
+     "Emegha",
+     0,
+     null,
+     "2026-12-17"
+    ],
+    [
+     "Hato",
+     0,
+     "2027-01-16",
+     "2026-12-23"
+    ],
+    [
+     "James",
+     0,
+     "2027-01-16",
+     "2026-12-23"
+    ],
+    [
+     "João Pedro",
+     75,
+     null,
+     "2026-12-27"
+    ]
+   ],
+   "COV": [
+    [
+     "Awoniyi",
+     0,
+     "2027-02-20",
+     "2026-12-17"
+    ],
+    [
+     "Eccles",
+     0,
+     null,
+     "2026-11-26"
+    ],
+    [
+     "Rudoni",
+     75,
+     "2026-12-30",
+     "2026-12-27"
+    ],
+    [
+     "Wright",
+     0,
+     "2027-01-02",
+     "2026-12-23"
+    ],
+    [
+     "Yirenkyi",
+     0,
+     "2027-01-02",
+     "2026-12-27"
+    ]
+   ],
+   "CRY": [
+    [
+     "Ahanor",
+     0,
+     null,
+     "2026-12-18"
+    ],
+    [
+     "Benitez",
+     0,
+     null,
+     "2026-12-26"
+    ],
+    [
+     "Chilwell",
+     0,
+     "2027-01-02",
+     "2026-12-23"
+    ],
+    [
+     "Doucouré",
+     0,
+     null,
+     "2026-12-23"
+    ],
+    [
+     "Mateta",
+     0,
+     "2027-01-16",
+     "2026-12-23"
+    ],
+    [
+     "Chadi Riad",
+     0,
+     "2027-06-01",
+     "2026-09-03"
+    ],
+    [
+     "Sarr",
+     0,
+     null,
+     "2026-12-18"
+    ],
+    [
+     "Timber",
+     0,
+     "2027-01-06",
+     "2026-12-18"
+    ]
+   ],
+   "EVE": [
+    [
+     "Grealish",
+     0,
+     "2027-01-01",
+     "2026-12-26"
+    ],
+    [
+     "Nørgaard",
+     0,
+     "2027-04-10",
+     "2026-12-11"
+    ]
+   ],
+   "FUL": [
+    [
+     "Bobb",
+     0,
+     "2027-01-31",
+     "2026-12-02"
+    ],
+    [
+     "King",
+     0,
+     "2027-01-16",
+     "2026-12-11"
+    ],
+    [
+     "Lecomte",
+     0,
+     "2027-07-01",
+     "2026-11-20"
+    ],
+    [
+     "Sessegnon",
+     0,
+     "2027-02-06",
+     "2026-12-11"
+    ]
+   ],
+   "HUL": [
+    [
+     "Coyle",
+     25,
+     "2027-01-02",
+     "2026-12-28"
+    ],
+    [
+     "Giles",
+     50,
+     "2026-12-29",
+     "2026-12-28"
+    ],
+    [
+     "Gourna-Douath",
+     0,
+     "2027-01-02",
+     "2026-12-26"
+    ],
+    [
+     "Iroegbunam",
+     0,
+     "2027-02-20",
+     "2026-11-27"
+    ],
+    [
+     "Matazo",
+     0,
+     "2027-02-06",
+     "2026-11-05"
+    ],
+    [
+     "McBurnie",
+     0,
+     "2027-01-16",
+     "2026-12-17"
+    ],
+    [
+     "Mendy",
+     75,
+     "2026-12-29",
+     "2026-12-28"
+    ],
+    [
+     "Morita",
+     0,
+     "2027-01-05",
+     "2026-12-11"
+    ],
+    [
+     "Norton-Cuffy",
+     0,
+     "2027-01-02",
+     "2026-12-26"
+    ],
+    [
+     "Stroud",
+     0,
+     "2027-01-16",
+     "2026-12-10"
+    ],
+    [
+     "Targett",
+     0,
+     "2027-01-05",
+     "2026-12-11"
+    ]
+   ],
+   "IPS": [
+    [
+     "Emersonn",
+     75,
+     "2026-12-30",
+     "2026-12-26"
+    ],
+    [
+     "Furlong",
+     0,
+     "2026-12-30",
+     "2026-12-25"
+    ],
+    [
+     "Palacios",
+     0,
+     "2026-12-30",
+     "2026-12-25"
+    ]
+   ],
+   "LEE": [
+    [
+     "Aaronson",
+     0,
+     "2027-03-13",
+     "2026-12-11"
+    ],
+    [
+     "Mateo Joseph",
+     0,
+     null,
+     "2026-08-27"
+    ],
+    [
+     "Gudmundsson",
+     50,
+     "2026-12-29",
+     "2026-12-28"
+    ],
+    [
+     "Stach",
+     50,
+     "2026-12-29",
+     "2026-12-28"
+    ]
+   ],
+   "LIV": [
+    [
+     "Barcola",
+     75,
+     "2026-12-30",
+     "2026-12-26"
+    ],
+    [
+     "Bradley",
+     0,
+     "2027-01-16",
+     "2026-12-23"
+    ],
+    [
+     "Ekitiké",
+     0,
+     "2027-02-07",
+     "2026-12-23"
+    ],
+    [
+     "Endo",
+     0,
+     "2027-01-02",
+     "2026-12-15"
+    ],
+    [
+     "Gakpo",
+     75,
+     "2026-12-30",
+     "2026-12-26"
+    ],
+    [
+     "Gravenberch",
+     25,
+     "2026-12-30",
+     "2026-12-23"
+    ],
+    [
+     "Kerkez",
+     0,
+     "2027-01-02",
+     "2026-12-26"
+    ],
+    [
+     "Virgil",
+     50,
+     "2026-12-30",
+     "2026-12-26"
+    ]
+   ],
+   "MCI": [
+    [
+     "Kovačić",
+     0,
+     "2027-01-16",
+     "2026-12-23"
+    ]
+   ],
+   "MUN": [
+    [
+     "Baleba",
+     0,
+     null,
+     "2026-11-24"
+    ],
+    [
+     "De Ligt",
+     50,
+     null,
+     "2026-12-18"
+    ],
+    [
+     "Martinez",
+     50,
+     null,
+     "2026-12-18"
+    ],
+    [
+     "Cunha",
+     75,
+     null,
+     "2026-12-27"
+    ],
+    [
+     "Šeško",
+     0,
+     "2027-01-16",
+     "2026-10-30"
+    ],
+    [
+     "Ugarte",
+     0,
+     null,
+     "2026-07-21"
+    ],
+    [
+     "Yoro",
+     0,
+     null,
+     "2026-12-18"
+    ]
+   ],
+   "NEW": [
+    [
+     "Jaouen",
+     0,
+     null,
+     "2026-12-17"
+    ],
+    [
+     "Livramento",
+     0,
+     "2026-12-30",
+     "2026-12-17"
+    ],
+    [
+     "Thiaw",
+     75,
+     "2026-12-30",
+     "2026-12-28"
+    ]
+   ],
+   "NFO": [
+    [
+     "Muñoz",
+     75,
+     "2026-12-30",
+     "2026-12-28"
+    ],
+    [
+     "Jair Cunha",
+     75,
+     "2026-12-30",
+     "2026-12-28"
+    ],
+    [
+     "Savona",
+     0,
+     null,
+     "2026-12-18"
+    ],
+    [
+     "Schlager",
+     75,
+     "2026-12-30",
+     "2026-12-28"
+    ],
+    [
+     "Wood",
+     0,
+     "2027-01-02",
+     "2026-12-23"
+    ]
+   ],
+   "SUN": [
+    [
+     "Alderete",
+     25,
+     "2026-12-30",
+     "2026-12-26"
+    ],
+    [
+     "N.Angulo",
+     0,
+     "2027-01-02",
+     "2026-12-26"
+    ],
+    [
+     "Brobbey",
+     0,
+     null,
+     "2026-12-23"
+    ],
+    [
+     "Browne",
+     0,
+     null,
+     "2026-12-15"
+    ],
+    [
+     "E.Le Fée",
+     25,
+     "2026-12-30",
+     "2026-12-26"
+    ],
+    [
+     "Meunier",
+     25,
+     null,
+     "2026-12-26"
+    ],
+    [
+     "Mundle",
+     25,
+     "2026-12-30",
+     "2026-12-26"
+    ],
+    [
+     "Rigg",
+     25,
+     "2026-12-30",
+     "2026-12-26"
+    ],
+    [
+     "Talbi",
+     0,
+     "2027-01-16",
+     "2026-12-17"
+    ],
+    [
+     "Xhaka",
+     0,
+     null,
+     "2026-12-17"
+    ]
+   ],
+   "TOT": [
+    [
+     "Tosin",
+     0,
+     "2027-01-06",
+     "2026-12-23"
+    ],
+    [
+     "Austin",
+     0,
+     null,
+     "2026-12-28"
+    ],
+    [
+     "Dúbravka",
+     0,
+     null,
+     "2026-12-28"
+    ],
+    [
+     "Gunter",
+     75,
+     "2026-12-29",
+     "2026-12-28"
+    ],
+    [
+     "Sávio",
+     0,
+     "2027-01-01",
+     "2026-11-27"
+    ],
+    [
+     "Mudryk",
+     0,
+     "2027-01-06",
+     "2026-12-18"
+    ],
+    [
+     "Odobert",
+     0,
+     "2027-01-31",
+     "2026-12-10"
+    ],
+    [
+     "Xavi",
+     0,
+     "2027-02-27",
+     "2026-12-10"
+    ]
+   ]
+  },
+  "squawka": {
+   "ARS": [
+    [
+     "Saka",
+     0,
+     "2027-01-02",
+     "2026-12-28"
+    ],
+    [
+     "Kepa",
+     50,
+     null,
+     "2026-12-28"
+    ]
+   ],
+   "AVL": [
+    [
+     "Onana",
+     0,
+     "2027-06-01",
+     "2026-12-28"
+    ],
+    [
+     "Goretzka",
+     0,
+     "2027-01-16",
+     "2026-12-28"
+    ],
+    [
+     "Gomes",
+     0,
+     "2027-01-02",
+     "2026-12-28"
+    ],
+    [
+     "Alysson",
+     25,
+     "2026-12-30",
+     "2026-12-28"
+    ],
+    [
+     "Lindelöf",
+     25,
+     "2026-12-30",
+     "2026-12-28"
+    ]
+   ],
+   "BOU": [
+    [
+     "Sanchez",
+     0,
+     "2027-02-20",
+     "2026-12-28"
+    ],
+    [
+     "Tóth.A",
+     0,
+     "2027-02-06",
+     "2026-12-28"
+    ],
+    [
+     "Truffert",
+     0,
+     "2027-01-02",
+     "2026-12-28"
+    ]
+   ],
+   "BRE": [
+    [
+     "Schuster",
+     0,
+     "2027-02-20",
+     "2026-12-28"
+    ],
+    [
+     "Collins",
+     0,
+     "2027-02-01",
+     "2026-12-28"
+    ],
+    [
+     "Hickey",
+     0,
+     "2027-01-02",
+     "2026-12-28"
+    ],
+    [
+     "Wilson",
+     0,
+     "2027-01-02",
+     "2026-12-28"
+    ],
+    [
+     "Henry",
+     0,
+     "2027-01-02",
+     "2026-12-28"
+    ]
+   ],
+   "BHA": [
+    [
+     "Mitoma",
+     0,
+     "2027-01-18",
+     "2026-12-28"
+    ],
+    [
+     "Yalcouyé",
+     0,
+     "2027-01-18",
+     "2026-12-28"
+    ],
+    [
+     "Dunk",
+     0,
+     "2027-01-18",
+     "2026-12-28"
+    ],
+    [
+     "Ferguson",
+     0,
+     "2027-01-18",
+     "2026-12-28"
+    ],
+    [
+     "Yohanna",
+     0,
+     null,
+     "2026-12-28"
+    ],
+    [
+     "Tzimas",
+     25,
+     null,
+     "2026-12-28"
+    ]
+   ],
+   "CHE": [
+    [
+     "Anselmino",
+     0,
+     "2027-01-30",
+     "2026-12-28"
+    ],
+    [
+     "Emegha",
+     0,
+     "2027-01-30",
+     "2026-12-28"
+    ],
+    [
+     "James",
+     0,
+     "2027-01-03",
+     "2026-12-28"
+    ],
+    [
+     "Hato",
+     0,
+     "2027-01-03",
+     "2026-12-28"
+    ],
+    [
+     "João Pedro",
+     50,
+     null,
+     "2026-12-28"
+    ]
+   ],
+   "COV": [
+    [
+     "Awoniyi",
+     0,
+     "2027-02-27",
+     "2026-12-28"
+    ],
+    [
+     "Eccles",
+     0,
+     "2027-01-16",
+     "2026-12-28"
+    ],
+    [
+     "Wright",
+     0,
+     "2027-01-16",
+     "2026-12-28"
+    ],
+    [
+     "Yirenkyi",
+     0,
+     "2027-01-02",
+     "2026-12-28"
+    ]
+   ],
+   "CRY": [
+    [
+     "Chadi Riad",
+     0,
+     "2027-06-07",
+     "2026-12-28"
+    ],
+    [
+     "Ahanor",
+     0,
+     "2027-01-16",
+     "2026-12-28"
+    ],
+    [
+     "Mateta",
+     0,
+     "2027-01-16",
+     "2026-12-28"
+    ],
+    [
+     "Timber",
+     0,
+     "2027-01-06",
+     "2026-12-28"
+    ],
+    [
+     "Chilwell",
+     0,
+     "2027-01-02",
+     "2026-12-28"
+    ],
+    [
+     "Sarr",
+     0,
+     "2027-01-02",
+     "2026-12-28"
+    ],
+    [
+     "Doucouré",
+     0,
+     null,
+     "2026-12-28"
+    ]
+   ],
+   "EVE": [
+    [
+     "Nørgaard",
+     0,
+     "2027-04-10",
+     "2026-12-28"
+    ],
+    [
+     "Grealish",
+     0,
+     "2027-01-01",
+     "2026-12-28"
+    ]
+   ],
+   "FUL": [
+    [
+     "Lecomte",
+     0,
+     "2027-06-01",
+     "2026-12-28"
+    ],
+    [
+     "Sessegnon",
+     0,
+     "2027-02-10",
+     "2026-12-28"
+    ],
+    [
+     "Bobb",
+     0,
+     "2027-02-06",
+     "2026-12-28"
+    ],
+    [
+     "King",
+     0,
+     "2027-01-23",
+     "2026-12-28"
+    ]
+   ],
+   "HUL": [
+    [
+     "Iroegbunam",
+     0,
+     "2027-02-20",
+     "2026-12-28"
+    ],
+    [
+     "Matazo",
+     0,
+     "2027-02-20",
+     "2026-12-28"
+    ],
+    [
+     "McBurnie",
+     0,
+     "2027-01-16",
+     "2026-12-28"
+    ],
+    [
+     "Morita",
+     0,
+     "2027-01-09",
+     "2026-12-28"
+    ],
+    [
+     "Targett",
+     0,
+     "2027-01-09",
+     "2026-12-28"
+    ],
+    [
+     "Gourna-Douath",
+     0,
+     "2027-01-02",
+     "2026-12-28"
+    ],
+    [
+     "Norton-Cuffy",
+     0,
+     "2027-01-02",
+     "2026-12-28"
+    ],
+    [
+     "Stroud",
+     0,
+     "2027-01-02",
+     "2026-12-28"
+    ],
+    [
+     "Coyle",
+     0,
+     "2027-01-02",
+     "2026-12-28"
+    ],
+    [
+     "Giles",
+     50,
+     "2026-12-29",
+     "2026-12-28"
+    ],
+    [
+     "Mendy",
+     25,
+     null,
+     "2026-12-28"
+    ]
+   ],
+   "IPS": [
+    [
+     "Palacios",
+     0,
+     "2027-01-02",
+     "2026-12-28"
+    ],
+    [
+     "Emersonn",
+     50,
+     "2026-12-30",
+     "2026-12-28"
+    ],
+    [
+     "Furlong",
+     25,
+     "2026-12-30",
+     "2026-12-28"
+    ]
+   ],
+   "LEE": [
+    [
+     "Mateo Joseph",
+     0,
+     "2027-06-01",
+     "2026-12-28"
+    ],
+    [
+     "Aaronson",
+     0,
+     "2027-03-13",
+     "2026-12-28"
+    ],
+    [
+     "Gudmundsson",
+     50,
+     "2026-12-30",
+     "2026-12-28"
+    ],
+    [
+     "Stach",
+     50,
+     "2026-12-30",
+     "2026-12-28"
+    ]
+   ],
+   "LIV": [
+    [
+     "Ekitiké",
+     0,
+     "2027-02-03",
+     "2026-12-28"
+    ],
+    [
+     "Bradley",
+     0,
+     "2027-01-30",
+     "2026-12-28"
+    ],
+    [
+     "Endo",
+     0,
+     "2027-01-16",
+     "2026-12-28"
+    ],
+    [
+     "Kerkez",
+     0,
+     "2027-01-02",
+     "2026-12-28"
+    ],
+    [
+     "Virgil",
+     0,
+     "2027-01-02",
+     "2026-12-28"
+    ],
+    [
+     "Gakpo",
+     50,
+     "2026-12-30",
+     "2026-12-28"
+    ],
+    [
+     "Barcola",
+     25,
+     "2026-12-30",
+     "2026-12-28"
+    ],
+    [
+     "Gravenberch",
+     25,
+     "2026-12-30",
+     "2026-12-28"
+    ]
+   ],
+   "MCI": [
+    [
+     "Kovačić",
+     0,
+     "2027-01-16",
+     "2026-12-28"
+    ]
+   ],
+   "MUN": [
+    [
+     "Ugarte",
+     0,
+     "2027-04-03",
+     "2026-12-28"
+    ],
+    [
+     "Šeško",
+     0,
+     "2027-01-16",
+     "2026-12-28"
+    ],
+    [
+     "Baleba",
+     0,
+     "2027-01-16",
+     "2026-12-28"
+    ],
+    [
+     "Yoro",
+     0,
+     "2027-01-02",
+     "2026-12-28"
+    ],
+    [
+     "De Ligt",
+     0,
+     "2027-01-02",
+     "2026-12-28"
+    ],
+    [
+     "Cunha",
+     50,
+     "2026-12-30",
+     "2026-12-28"
+    ],
+    [
+     "Martinez",
+     25,
+     "2026-12-30",
+     "2026-12-28"
+    ],
+    [
+     "Dorgu",
+     50,
+     null,
+     "2026-12-28"
+    ]
+   ],
+   "NEW": [
+    [
+     "Jaouen",
+     0,
+     "2027-01-07",
+     "2026-12-28"
+    ],
+    [
+     "Livramento",
+     0,
+     "2027-01-03",
+     "2026-12-28"
+    ],
+    [
+     "Thiaw",
+     50,
+     "2026-12-30",
+     "2026-12-28"
+    ]
+   ],
+   "NFO": [
+    [
+     "Savona",
+     0,
+     "2027-01-05",
+     "2026-12-28"
+    ],
+    [
+     "Wood",
+     0,
+     "2027-01-02",
+     "2026-12-28"
+    ],
+    [
+     "Jair Cunha",
+     50,
+     "2026-12-30",
+     "2026-12-28"
+    ],
+    [
+     "Dominguez",
+     50,
+     "2026-12-30",
+     "2026-12-28"
+    ]
+   ],
+   "SUN": [
+    [
+     "Xhaka",
+     0,
+     "2027-01-31",
+     "2026-12-28"
+    ],
+    [
+     "Brobbey",
+     0,
+     "2027-01-31",
+     "2026-12-28"
+    ],
+    [
+     "Meunier",
+     0,
+     "2027-01-16",
+     "2026-12-28"
+    ],
+    [
+     "Talbi",
+     0,
+     "2027-01-16",
+     "2026-12-28"
+    ],
+    [
+     "N.Angulo",
+     0,
+     "2027-01-02",
+     "2026-12-28"
+    ],
+    [
+     "Browne",
+     0,
+     null,
+     "2026-12-28"
+    ],
+    [
+     "Alderete",
+     25,
+     "2026-12-30",
+     "2026-12-28"
+    ],
+    [
+     "E.Le Fée",
+     25,
+     "2026-12-30",
+     "2026-12-28"
+    ],
+    [
+     "Mundle",
+     25,
+     "2026-12-30",
+     "2026-12-28"
+    ],
+    [
+     "Rigg",
+     50,
+     "2026-12-30",
+     "2026-12-28"
+    ]
+   ],
+   "TOT": [
+    [
+     "Xavi",
+     0,
+     "2027-04-10",
+     "2026-12-28"
+    ],
+    [
+     "Odobert",
+     0,
+     "2027-02-20",
+     "2026-12-28"
+    ],
+    [
+     "Sávio",
+     0,
+     "2027-01-31",
+     "2026-12-28"
+    ],
+    [
+     "Tosin",
+     0,
+     "2027-01-10",
+     "2026-12-28"
+    ],
+    [
+     "Dúbravka",
+     0,
+     null,
+     "2026-12-28"
+    ],
+    [
+     "Mudryk",
+     0,
+     null,
+     "2026-12-28"
+    ],
+    [
+     "Marmoush",
+     75,
+     "2026-12-29",
+     "2026-12-28"
+    ]
+   ]
+  }
+ },
+ "lineups": {
+  "pundit": {
+   "asOf": "2026-12-28",
+   "teams": {
+    "ARS": [
+     "Raya",
+     "J.Timber",
+     "Calafiori",
+     "Gabriel",
+     "Saliba",
+     "Bruno G.",
+     "Rice",
+     "Ødegaard",
+     "Madueke",
+     "Tzolis",
+     "Havertz"
+    ],
+    "AVL": [
+     "Suzuki",
+     "Cash",
+     "Maatsen",
+     "Pau",
+     "Harwood-Bellis",
+     "Kamara",
+     "McGinn",
+     "Buendía",
+     "Alysson",
+     "Manzambi",
+     "N.Jackson"
+    ],
+    "BOU": [
+     "Petrović",
+     "Smith",
+     "Soler",
+     "Silva",
+     "Hill",
+     "Adams",
+     "Scott",
+     "Kluivert",
+     "Rayan",
+     "Tavernier",
+     "Evanilson"
+    ],
+    "BRE": [
+     "Valdimarsson",
+     "Kayode",
+     "Lewis-Potter",
+     "Van den Berg",
+     "Ajer",
+     "M.Sangaré",
+     "Janelt",
+     "Damsgaard",
+     "O.Dango",
+     "Anthony",
+     "Thiago"
+    ],
+    "BHA": [
+     "Verbruggen",
+     "F.Kadıoğlu",
+     "Boscagli",
+     "Struijk",
+     "Vuskovic",
+     "Andrés",
+     "Groß",
+     "Hinshelwood",
+     "Gomez",
+     "De Cuyper",
+     "Kostoulas"
+    ],
+    "CHE": [
+     "Martinez",
+     "Gusto",
+     "Chavarria",
+     "Lacroix",
+     "Acheampong",
+     "Caicedo",
+     "Lavia",
+     "Rogers",
+     "Palmer",
+     "Neto",
+     "João Pedro"
+    ],
+    "COV": [
+     "Rushworth",
+     "van Ewijk",
+     "Mfuni",
+     "Pinnock",
+     "Thomas",
+     "Amenda",
+     "Torp",
+     "Hamer",
+     "Sakamoto",
+     "Rudoni",
+     "Thomas-Asante"
+    ],
+    "CRY": [
+     "Henderson",
+     "Mingueza",
+     "Mitchell",
+     "Canvot",
+     "Disasi",
+     "Richards",
+     "Wharton",
+     "Kamada",
+     "Osorio",
+     "Yeremy",
+     "Strand Larsen"
+    ],
+    "EVE": [
+     "Pickford",
+     "Röhl",
+     "Mykolenko",
+     "Branthwaite",
+     "Tarkowski",
+     "Garner",
+     "Armstrong",
+     "Dewsbury-Hall",
+     "Dibling",
+     "George",
+     "Barry"
+    ],
+    "FUL": [
+     "Leno",
+     "Tete",
+     "Robinson",
+     "Bassey",
+     "Affengruber",
+     "Berge",
+     "Cairney",
+     "Iwobi",
+     "Zepa",
+     "Palacios",
+     "Muniz"
+    ],
+    "HUL": [
+     "Tzolakis",
+     "Coyle",
+     "Giles",
+     "Ajayi",
+     "Egan",
+     "Crooks",
+     "Slater",
+     "Hjertø-Dahl",
+     "Belloumi",
+     "Thomas",
+     "Ansah"
+    ],
+    "IPS": [
+     "Walton",
+     "Ouattara",
+     "Davis",
+     "O'Shea",
+     "Diop",
+     "Matusiwa",
+     "Lukić",
+     "Enciso",
+     "Fatawu",
+     "Clarke",
+     "Flemming"
+    ],
+    "LEE": [
+     "Trafford",
+     "Bogle",
+     "Gudmundsson",
+     "Muharemović",
+     "Justin",
+     "Elvedi",
+     "Ampadu",
+     "Tanaka",
+     "Longstaff",
+     "Okafor",
+     "Calvert-Lewin"
+    ],
+    "LIV": [
+     "A.Becker",
+     "Szoboszlai",
+     "Tsimikas",
+     "Gomez",
+     "Jacquet",
+     "Mac Allister",
+     "Nyoni",
+     "Wirtz",
+     "Gakpo",
+     "Barcola",
+     "Isak"
+    ],
+    "MCI": [
+     "Donnarumma",
+     "Khusanov",
+     "Gvardiol",
+     "Rúben",
+     "Guéhi",
+     "Anderson",
+     "Bouaddi",
+     "Enzo",
+     "Ndiaye",
+     "Doku",
+     "Haaland"
+    ],
+    "MUN": [
+     "Lammens",
+     "Mazraoui",
+     "Dorgu",
+     "Shaw",
+     "Maguire",
+     "Tielemans",
+     "Mainoo",
+     "B.Fernandes",
+     "Mbeumo",
+     "Mount",
+     "Rashford"
+    ],
+    "NEW": [
+     "Horníček",
+     "Dedić",
+     "Hall",
+     "Burn",
+     "Thiaw",
+     "Joelinton",
+     "J.Ramsey",
+     "L.Miley",
+     "J.Murphy",
+     "Barnes",
+     "Fernandez-Pardo"
+    ],
+    "NFO": [
+     "Sels",
+     "Muñoz",
+     "N.Williams",
+     "Murillo",
+     "Diomande",
+     "Jair Cunha",
+     "Schlager",
+     "I.Sangaré",
+     "Ndoye",
+     "Gibbs-White",
+     "Delap"
+    ],
+    "SUN": [
+     "Roefs",
+     "Hume",
+     "Reinildo",
+     "O'Nien",
+     "Danso",
+     "Mukiele",
+     "Ahoka",
+     "Diarra",
+     "Sadiki",
+     "Isidor",
+     "Tutierov"
+    ],
+    "TOT": [
+     "Kinsky",
+     "Pedro Porro",
+     "Robertson",
+     "Van de Ven",
+     "Van Hecke",
+     "Tonali",
+     "Fernandes",
+     "Maddison",
+     "Kudus",
+     "Tel",
+     "Solanke"
+    ]
+   }
+  }
+ },
+ "set_pieces": {
+  "asOf": "2026-11-29",
+  "teams": {
+   "ARS": {
+    "pens": [
+     "Saka",
+     "Gyökeres",
+     "Ødegaard"
+    ],
+    "freeKicks": [
+     "Rice",
+     "Ødegaard",
+     "Eze"
+    ],
+    "corners": [
+     "Rice",
+     "Saka",
+     "Ødegaard",
+     "Tzolis"
+    ]
+   },
+   "AVL": {
+    "pens": [
+     "Buendía",
+     "Barkley",
+     "McGinn"
+    ],
+    "freeKicks": [
+     "Manzambi",
+     "Buendía"
+    ],
+    "corners": [
+     "McGinn",
+     "Buendía",
+     "Cash",
+     "Mbaye"
+    ]
+   },
+   "BOU": {
+    "pens": [
+     "Kluivert",
+     "Tavernier",
+     "Kroupi.Jr"
+    ],
+    "freeKicks": [
+     "Tavernier",
+     "Scott"
+    ],
+    "corners": [
+     "Tavernier",
+     "Scott",
+     "Kluivert",
+     "Cook"
+    ]
+   },
+   "BRE": {
+    "pens": [
+     "Thiago",
+     "Schade",
+     "Jensen"
+    ],
+    "freeKicks": [
+     "Jensen"
+    ],
+    "corners": [
+     "Jensen",
+     "Damsgaard",
+     "Janelt",
+     "Lewis-Potter"
+    ]
+   },
+   "BHA": {
+    "pens": [
+     "Groß"
+    ],
+    "freeKicks": [
+     "De Cuyper",
+     "Vuskovic"
+    ],
+    "corners": [
+     "Groß",
+     "De Cuyper",
+     "Boscagli"
+    ]
+   },
+   "CHE": {
+    "pens": [
+     "Palmer",
+     "Rogers"
+    ],
+    "freeKicks": [
+     "James",
+     "Henderson",
+     "Rogers",
+     "Palmer"
+    ],
+    "corners": [
+     "James",
+     "Estêvão",
+     "Henderson",
+     "Neto",
+     "Gusto",
+     "Rogers"
+    ]
+   },
+   "COV": {
+    "pens": [
+     "Wright",
+     "Torp",
+     "Rudoni"
+    ],
+    "freeKicks": [
+     "Torp",
+     "Rudoni"
+    ],
+    "corners": [
+     "Rudoni",
+     "Torp",
+     "Hamer",
+     "Grimes",
+     "Tchaouna"
+    ]
+   },
+   "CRY": {
+    "pens": [
+     "Mateta",
+     "Sarr",
+     "Strand Larsen",
+     "Nketiah"
+    ],
+    "freeKicks": [
+     "Yeremy"
+    ],
+    "corners": [
+     "Yeremy",
+     "Wharton",
+     "Kamada"
+    ]
+   },
+   "EVE": {
+    "pens": [
+     "Garner",
+     "Barry"
+    ],
+    "freeKicks": [
+     "Garner"
+    ],
+    "corners": [
+     "Garner",
+     "Dewsbury-Hall",
+     "Hackney"
+    ]
+   },
+   "FUL": {
+    "pens": [
+     "Muniz",
+     "Iwobi",
+     "Robinson"
+    ],
+    "freeKicks": [
+     "Bobb",
+     "Berge"
+    ],
+    "corners": [
+     "Iwobi",
+     "Bobb",
+     "Kevin"
+    ]
+   },
+   "HUL": {
+    "pens": [
+     "McBurnie"
+    ],
+    "freeKicks": [
+     "McBurnie",
+     "Belloumi"
+    ],
+    "corners": [
+     "Belloumi",
+     "Slater",
+     "Cho",
+     "Thomas",
+     "Giles"
+    ]
+   },
+   "IPS": {
+    "pens": [
+     "Clarke",
+     "Flemming",
+     "Philogene"
+    ],
+    "freeKicks": [
+     "Enciso",
+     "Davis"
+    ],
+    "corners": [
+     "Lukić",
+     "Davis",
+     "Clarke",
+     "Philogene",
+     "Fatawu"
+    ]
+   },
+   "LEE": {
+    "pens": [
+     "Calvert-Lewin",
+     "Nmecha"
+    ],
+    "freeKicks": [
+     "Stach",
+     "Wilson"
+    ],
+    "corners": [
+     "Stach",
+     "Wilson",
+     "Longstaff"
+    ]
+   },
+   "LIV": {
+    "pens": [
+     "Szoboszlai",
+     "Isak",
+     "Gakpo",
+     "Mac Allister"
+    ],
+    "freeKicks": [
+     "Szoboszlai",
+     "Mac Allister",
+     "Wirtz"
+    ],
+    "corners": [
+     "Szoboszlai",
+     "Wirtz",
+     "Gakpo",
+     "Mac Allister"
+    ]
+   },
+   "MCI": {
+    "pens": [
+     "Haaland",
+     "Doku",
+     "Matheus N."
+    ],
+    "freeKicks": [
+     "Enzo",
+     "Cherki"
+    ],
+    "corners": [
+     "Enzo",
+     "Cherki",
+     "Foden",
+     "Anderson"
+    ]
+   },
+   "MUN": {
+    "pens": [
+     "B.Fernandes"
+    ],
+    "freeKicks": [
+     "Rashford",
+     "B.Fernandes"
+    ],
+    "corners": [
+     "B.Fernandes",
+     "Mbeumo",
+     "Amad",
+     "Mount"
+    ]
+   },
+   "NEW": {
+    "pens": [
+     "Wissa",
+     "Barnes"
+    ],
+    "freeKicks": [
+     "Osula",
+     "Dedić"
+    ],
+    "corners": [
+     "Hall",
+     "J.Murphy",
+     "Barnes"
+    ]
+   },
+   "NFO": {
+    "pens": [
+     "Wood",
+     "Gibbs-White",
+     "Igor Jesus",
+     "McAtee"
+    ],
+    "freeKicks": [
+     "McAtee",
+     "Gibbs-White",
+     "N.Williams"
+    ],
+    "corners": [
+     "McAtee",
+     "N.Williams",
+     "Gibbs-White"
+    ]
+   },
+   "SUN": {
+    "pens": [
+     "E.Le Fée",
+     "Diarra",
+     "Hume"
+    ],
+    "freeKicks": [
+     "Xhaka",
+     "N.Angulo",
+     "E.Le Fée",
+     "Isidor"
+    ],
+    "corners": [
+     "Xhaka",
+     "E.Le Fée",
+     "Hume"
+    ]
+   },
+   "TOT": {
+    "pens": [
+     "Solanke",
+     "Kudus",
+     "Xavi"
+    ],
+    "freeKicks": [
+     "Tel",
+     "Pedro Porro",
+     "Robertson",
+     "Marmoush",
+     "Maddison"
+    ],
+    "corners": [
+     "Fernandes",
+     "Kudus",
+     "Sávio",
+     "Robertson",
+     "Marmoush"
+    ]
+   }
+  }
+ },
+ "prices": {
+  "asOf": "2026-12-28",
+  "moves": {}
+ },
+ "quotes": [
+  {
+   "team": "BOU",
+   "player": "Evanilson",
+   "ar": "مدرب بورنموث روز: جلس على الدكة في الجولة 17، ويرجع أساسي إذا تدرب زين.",
+   "en": "Bournemouth manager Rose: benched in GW17, starts again if he trains well.",
+   "source": "Fantasy Football Scout",
+   "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-rose-on-benching-evanilson-if-hell-start-in-gameweek-18",
+   "date": "2026-12-27"
+  },
+  {
+   "team": "MCI",
+   "player": "Haaland",
+   "ar": "مدرب السيتي ماريسكا: لازم نفكر نريّح لاعبين، وما ذكر هالاند بالاسم.",
+   "en": "City manager Maresca: resting players is on his mind; Haaland was not named.",
+   "source": "Fantasy Football Scout",
+   "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-gameweek-18-team-news-mondays-live-injury-updates",
+   "date": "2026-12-26"
+  },
+  {
+   "team": "MCI",
+   "player": "Donnarumma",
+   "ar": "مدرب السيتي ماريسكا: يمكن نبدأ نفكر نعطيه راحة، وما فيه قرار.",
+   "en": "City manager Maresca: may think about resting him; no decision.",
+   "source": "Fantasy Football Scout",
+   "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-notes-maresca-hints-at-keeper-change-eighth-assist-for-gvardiol",
+   "date": "2026-12-28"
+  },
+  {
+   "team": "MCI",
+   "player": "Kovačić",
+   "ar": "غير متاح لعدة أسابيع.",
+   "en": "Unavailable for a few weeks.",
+   "source": "Fantasy Football Scout",
+   "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-gameweek-18-team-news-mondays-live-injury-updates",
+   "date": "2026-12-28",
+   "avail": 0
+  },
+  {
+   "team": "BHA",
+   "player": "Mitoma",
+   "ar": "مدرب برايتون هورتسلر: رجع يتدرب جزئيًا، وبدون موعد عودة.",
+   "en": "Brighton manager Hurzeler: back in part training, no return date.",
+   "source": "Fantasy Football Scout",
+   "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-gameweek-18-team-news-mondays-live-injury-updates",
+   "date": "2026-12-28",
+   "avail": 0
+  },
+  {
+   "team": "BHA",
+   "player": "Dunk",
+   "ar": "خارج المباراة بإصابة عضلية.",
+   "en": "Out with a muscle injury.",
+   "source": "Fantasy Football Scout",
+   "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-gameweek-18-team-news-mondays-live-injury-updates",
+   "date": "2026-12-28",
+   "avail": 0
+  },
+  {
+   "team": "HUL",
+   "player": "Coyle",
+   "ar": "هال: شبه مستحيل يلحق على المباراة بسبب الارتجاج.",
+   "en": "Hull: pretty much impossible for the next game (concussion).",
+   "source": "Fantasy Football Scout",
+   "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-gameweek-18-team-news-mondays-live-injury-updates",
+   "date": "2026-12-28",
+   "avail": 0
+  },
+  {
+   "team": "TOT",
+   "player": "Maddison",
+   "ar": "مدرب سبيرز دي زيربي: جاهز لجزء من المباراة.",
+   "en": "Spurs manager De Zerbi: good for one part of the game.",
+   "source": "Fantasy Football Scout",
+   "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-gameweek-18-team-news-mondays-live-injury-updates",
+   "date": "2026-12-28"
+  }
+ ]
+}
