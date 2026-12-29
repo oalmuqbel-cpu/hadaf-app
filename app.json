@@ -44,7 +44,7 @@
       "typedRoutes": true
     },
     "extra": {
-      "predictionsUrl": "",
+      "predictionsUrl": "https://raw.githubusercontent.com/oalmuqbel-cpu/hadaf-app/main/assets/data/predictions.json",
       "router": {
         "asyncRoutes": {
           "web": true

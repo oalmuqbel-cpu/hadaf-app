@@ -17,6 +17,10 @@ export interface PlayerPrediction {
   opponent: string;
   components: Record<string, number>; // xp breakdown from engine A
   xpByGw?: number[];     // expected points for each gameweek in PredictionsFile.gameweeks
+  xpFitByGw?: number[];  // the same before availability is applied
+  availByGw?: number[];  // availability (0..1) already inside xpByGw
+  dayByGw?: string[];    // date of the club's first match in each gameweek, "" when blank
+  officialChance?: number; // the game's own chance of playing when the file was made (0..1)
   oppByGw?: string[];
   venueByGw?: string[];  // "H", "A", "HA" (double), "" (blank)
   expMinutes?: number;   // next gameweek
@@ -30,7 +34,7 @@ export interface PlayerPrediction {
 export interface PlayerIntel {
   trackers?: Partial<Record<"ffs" | "squawka", { pct: number; until: string | null; asOf: string }>>;
   conflict?: boolean;    // sources differ by 50 points or more on the chance of playing
-  xi?: Partial<Record<"ffs" | "hub", boolean>>; // in the predicted line-up? (key missing = club not covered)
+  xi?: Partial<Record<"ffs" | "hub" | "pundit", boolean>>; // in the predicted line-up? (key missing = club not covered)
   notInXi?: boolean;     // in none of the predicted line-ups that cover the club
   setPieces?: Partial<Record<"pens" | "freeKicks" | "corners", number>>; // order in the list, 1 = first
   quotes?: { ar: string; en: string; source: string; url: string; date: string }[];
@@ -38,7 +42,7 @@ export interface PlayerIntel {
   market?: { gf: number; ga: number; win: number }; // goals and win chance of the club implied by odds
 }
 
-export type SourceId = "fpl" | "odds" | "ffs" | "squawka" | "x" | "ffsXi" | "hubXi" | "setPieces" | "top100";
+export type SourceId = "fpl" | "odds" | "ffs" | "squawka" | "x" | "ffsXi" | "hubXi" | "punditXi" | "setPieces" | "top100";
 
 export interface AnalysisSource {
   id: SourceId;

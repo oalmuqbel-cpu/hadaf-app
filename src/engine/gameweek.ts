@@ -29,8 +29,11 @@ const HOUR = 3600_000;
 const ms = (iso: string) => Date.parse(iso);
 const createdMs = (stamp: string) =>
   ms(stamp.replace(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$/, "$1-$2-$3T$4:$5:$6Z"));
-const finalByOf = (deadline: string | null) =>
-  deadline ? new Date(ms(deadline) - FINAL_LEAD_HOURS * HOUR).toISOString() : null;
+/** Null once that time has passed, so the app never promises an analysis for a moment already gone. */
+const finalByOf = (deadline: string | null, now: number) => {
+  const t = deadline ? ms(deadline) - FINAL_LEAD_HOURS * HOUR : 0;
+  return t > now ? new Date(t).toISOString() : null;
+};
 
 /** Events from a raw bootstrap-static payload. */
 export function parseEvents(raw: { events?: { id: number; deadline_time: string }[] }): EventLite[] {
@@ -50,6 +53,10 @@ function shiftPlayer(p: PlayerPrediction, k: number): PlayerPrediction {
     ...p,
     xp: xpByGw?.[0] ?? 0,
     xpByGw,
+    xpFitByGw: p.xpFitByGw?.slice(k),
+    availByGw: p.availByGw?.slice(k),
+    dayByGw: p.dayByGw?.slice(k),
+    availability: p.availByGw?.[k] ?? p.availability,
     oppByGw,
     venueByGw: p.venueByGw?.slice(k),
     opponent: oppByGw?.[0] ?? "",
@@ -75,18 +82,18 @@ export function resolveTarget(file: PredictionsFile, events: EventLite[] | null,
     const early = ms(file.deadline) - createdMs(file.createdUtc) > FINAL_WINDOW_HOURS * HOUR;
     return {
       mode: early ? "provisional" : "final", gameweek: nextGw, deadline: file.deadline, basedOnGw: file.gameweek,
-      finalBy: early ? finalByOf(file.deadline) : null, predictions: file,
+      finalBy: early ? finalByOf(file.deadline, now) : null, predictions: file,
     };
   }
 
   const k = gws.indexOf(nextGw);
   const covered = k > 0 && file.players.some((p) => (p.xpByGw?.length ?? 0) > k);
   if (!covered) {
-    return { mode: "unavailable", gameweek: nextGw, deadline, basedOnGw: file.gameweek, finalBy: finalByOf(deadline), predictions: file };
+    return { mode: "unavailable", gameweek: nextGw, deadline, basedOnGw: file.gameweek, finalBy: finalByOf(deadline, now), predictions: file };
   }
   const left = gws.slice(k);
   return {
-    mode: "provisional", gameweek: nextGw, deadline, basedOnGw: file.gameweek, finalBy: finalByOf(deadline),
+    mode: "provisional", gameweek: nextGw, deadline, basedOnGw: file.gameweek, finalBy: finalByOf(deadline, now),
     predictions: {
       ...file, gameweek: nextGw, deadline: deadline ?? "", gameweeks: left, horizonGameweeks: left.length,
       players: file.players.map((p) => shiftPlayer(p, k)),

@@ -3,16 +3,16 @@ import { useEffect, useState } from "react";
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { SourcesCard } from "../components/Sources.tsx";
-import { Brand, Card, TopControls } from "../components/ui.tsx";
+import { Brand, Card, LiveStamp, TopControls } from "../components/ui.tsx";
 import { importTeam } from "../engine/fplApi.ts";
 import { formatWhen } from "../engine/gameweek.ts";
-import { recommend } from "../engine/optimizer.ts";
+import { analyse } from "../engine/analyse.ts";
 import type { Chip } from "../engine/types.ts";
 import { useApp } from "../store.tsx";
 import { useTheme } from "../theme.ts";
 
 export default function Home() {
-  const { t, lang, predictions, target, setTeam, setResult, savedTeamId, saveTeamId } = useApp();
+  const { t, lang, target, refresh, setTeam, setResult, savedTeamId, saveTeamId } = useApp();
   const th = useTheme();
   const [teamId, setTeamId] = useState("");
   const [ft, setFt] = useState(1);
@@ -25,23 +25,27 @@ export default function Home() {
   const align = lang === "ar" ? "right" : "left";
   const deadline = formatWhen(target.deadline, lang);
   const unavailable = target.mode === "unavailable";
+  const finalNote = target.finalBy ? t.finalBy(formatWhen(target.finalBy, lang)) : "";
   const stageNote = target.mode === "provisional"
-    ? `${target.basedOnGw < target.gameweek ? t.provisionalStarted(target.basedOnGw, target.gameweek) : t.provisionalEarly} ${t.finalBy(formatWhen(target.finalBy, lang))}`
-    : unavailable ? `${t.unavailableNote} ${t.finalBy(formatWhen(target.finalBy, lang))}` : null;
+    ? `${target.basedOnGw < target.gameweek ? t.provisionalStarted(target.basedOnGw, target.gameweek) : t.provisionalEarly} ${finalNote}`
+    : unavailable ? `${t.unavailableNote} ${finalNote}` : null;
 
-  async function analyse() {
+  async function onAnalyse() {
     if (unavailable) return;
     const id = Number(teamId.trim());
     if (!Number.isInteger(id) || id <= 0) { setError(t.errInvalid); return; }
     setBusy(true); setError(null);
     try {
-      const team = await importTeam(id, predictions.gameweek);
+      // Never analyse on old injury news: no live flags, no advice.
+      const fresh = await refresh();
+      if (fresh.mode === "unavailable") return;
+      const team = await importTeam(id, fresh.gameweek);
       team.freeTransfers = ft;
       team.chips = chips;
       saveTeamId(String(id));
       setTeam(team);
       await new Promise((r) => setTimeout(r, 30)); // let the spinner paint before the search
-      setResult(recommend(team, predictions.players));
+      setResult(analyse(team, fresh.predictions));
       router.push("/result");
     } catch (e) {
       setError((e as Error).message === "team_not_found" ? t.errNotFound : t.errNetwork);
@@ -55,6 +59,7 @@ export default function Home() {
       <ScrollView contentContainerStyle={styles.wrap} keyboardShouldPersistTaps="handled">
         <Brand />
         <TopControls />
+        <LiveStamp />
 
         <View style={[styles.hero, { backgroundColor: th.hero }]}>
           <Text style={[styles.heroKicker, { color: th.heroMuted, textAlign: align }]}>{t.tagline}</Text>
@@ -120,7 +125,7 @@ export default function Home() {
           {(chips.includes("wildcard") || chips.includes("freehit")) && <Text style={{ color: th.muted, fontSize: 12, textAlign: align }}>{t.chipLater}</Text>}
         </Card>
 
-        <Pressable onPress={analyse} disabled={busy || unavailable} style={({ pressed }) => [styles.cta, { backgroundColor: unavailable ? th.muted : th.accent, opacity: busy || pressed ? 0.85 : 1, shadowColor: th.accent }]}>
+        <Pressable onPress={onAnalyse} disabled={busy || unavailable} style={({ pressed }) => [styles.cta, { backgroundColor: unavailable ? th.muted : th.accent, opacity: busy || pressed ? 0.85 : 1, shadowColor: th.accent }]}>
           {busy ? <ActivityIndicator color={th.accentText} /> : <Text style={[styles.ctaText, { color: th.accentText }]}>{unavailable ? t.waitBtn : t.step2}</Text>}
         </Pressable>
         {error && <Text style={[styles.error, { color: th.danger, backgroundColor: th.dangerSoft, textAlign: align }]}>{error}</Text>}

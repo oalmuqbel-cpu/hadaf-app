@@ -4,7 +4,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Chip, Pitch } from "../components/Pitch.tsx";
 import { SourcesCard } from "../components/Sources.tsx";
-import { Card } from "../components/ui.tsx";
+import { Card, LiveStamp } from "../components/ui.tsx";
 import { formatWhen } from "../engine/gameweek.ts";
 import { indexPlayers } from "../engine/optimizer.ts";
 import type { PlayerPrediction } from "../engine/types.ts";
@@ -158,11 +158,12 @@ export default function Result() {
           <Text numberOfLines={1} style={[styles.team, { color: th.text }]}>{team.teamName}</Text>
         </View>
 
+        <LiveStamp />
         {target.mode === "provisional" && (
           <View style={[styles.notice, { backgroundColor: th.warnSoft }]}>
             <Text style={[styles.h, { color: th.warn, textAlign: align }]}>{t.provisionalTag}</Text>
             <Text style={{ color: th.text, fontSize: 13, lineHeight: 20, textAlign: align }}>
-              {target.basedOnGw < target.gameweek ? t.provisionalStarted(target.basedOnGw, target.gameweek) : t.provisionalEarly} {t.finalBy(formatWhen(target.finalBy, lang))}
+              {target.basedOnGw < target.gameweek ? t.provisionalStarted(target.basedOnGw, target.gameweek) : t.provisionalEarly} {target.finalBy ? t.finalBy(formatWhen(target.finalBy, lang)) : ""}
             </Text>
           </View>
         )}
