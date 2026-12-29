@@ -3,6 +3,19 @@ import { Image, Pressable, StyleSheet, Text, View, type ViewStyle } from "react-
 import { useApp, type ThemeMode } from "../store.tsx";
 import { useTheme } from "../theme.ts";
 
+/** When the live data was last read, or a plain warning that it could not be. */
+export function LiveStamp() {
+  const { t, lang, liveAt, liveFailed } = useApp();
+  const th = useTheme();
+  if (liveAt == null && !liveFailed) return null;
+  const at = liveAt == null ? "" : new Date(liveAt).toLocaleTimeString(lang === "ar" ? "ar-u-nu-latn" : "en-GB", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  return (
+    <Text style={{ color: liveFailed ? th.danger : th.muted, fontSize: 12, fontWeight: "700", textAlign: "center" }}>
+      {liveFailed ? t.liveStale(at) : t.liveOk(at)}
+    </Text>
+  );
+}
+
 export function Card({ children, style }: { children: ReactNode; style?: ViewStyle }) {
   const th = useTheme();
   return (

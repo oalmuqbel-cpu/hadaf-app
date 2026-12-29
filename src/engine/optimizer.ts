@@ -158,7 +158,8 @@ export function recommend(squad: SquadInput, players: PlayerPrediction[], opts: 
   }
 
   const risks: string[] = [];
-  for (const id of lineup.starters) {
+  // A new signing gets its warnings even when it starts on the bench.
+  for (const id of new Set([...lineup.starters, ...chosen.transfers.map((t) => t.in)])) {
     const p = idx.get(id)!;
     if (p.availability < 1) risks.push(`flagged:${id}`);
     else if (p.pPlay < 0.6) risks.push(`low_minutes:${id}`);

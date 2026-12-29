@@ -33,11 +33,15 @@ interface FixtureRow { event: number | null; team_h: number; team_a: number; is_
 export interface ElementSummary { history: HistoryRow[]; fixtures: FixtureRow[] }
 
 let bootstrapCache: Promise<BootstrapLite> | null = null;
+let bootstrapAt = 0;
+/** Long enough to share one download between screens, short enough to count as live. */
+const BOOTSTRAP_MAX_AGE = 15_000;
 
-/** bootstrap-static is ~2 MB, so it is fetched once per app session and shared by every player page. */
+/** bootstrap-static is ~2 MB, so it is shared by the whole app and refetched when older than 15 seconds. */
 export function fetchBootstrap(fetchFn: typeof fetch = fetch): Promise<BootstrapLite> {
-  if (!bootstrapCache) {
-    bootstrapCache = fetchFn(`${BASE}/bootstrap-static/`)
+  if (!bootstrapCache || Date.now() - bootstrapAt > BOOTSTRAP_MAX_AGE) {
+    bootstrapAt = Date.now();
+    bootstrapCache = fetchFn(`${BASE}/bootstrap-static/`, { cache: "no-store" })
       .then((r) => { if (!r.ok) throw new Error("fpl_unavailable"); return r.json(); })
       .then(parseBootstrap)
       .catch((e) => { bootstrapCache = null; throw e; });
