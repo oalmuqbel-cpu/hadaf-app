@@ -2,6 +2,7 @@ import { router } from "expo-router";
 import { useMemo } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { ChipAdviceCard } from "../components/ChipAdvice.tsx";
 import { Chip, Pitch } from "../components/Pitch.tsx";
 import { SourcesCard } from "../components/Sources.tsx";
 import { Card, LiveStamp } from "../components/ui.tsx";
@@ -124,30 +125,6 @@ export default function Result() {
     </Card>
   );
 
-  const ChipCard = () => result.chipAdvice.length === 0 ? null : (
-    <Card>
-      <Text style={[styles.h, { color: th.text, textAlign: align }]}>{t.chipAdviceTitle}</Text>
-      {result.chipAdvice.map((c) => (
-        <View key={c.chip} style={{ gap: 6 }}>
-          <Text style={{ color: th.text, fontWeight: "800", textAlign: align }}>{t.chipNames[c.chip]} · <Text style={{ color: th.muted, fontWeight: "600" }}>{c.chip === "benchboost" ? t.bbLabel : t.tcLabel}</Text></Text>
-          <View style={styles.gwRow}>
-            {c.valueByGw.map((v, k) => {
-              const best = k === c.bestIndex;
-              return (
-                <View key={k} style={[styles.gwCell, { backgroundColor: best ? th.accent : th.surface }]}>
-                  <Text style={{ color: best ? th.accentText : th.muted, fontSize: 10, fontWeight: "700" }}>{t.gwShort}{gws[k]}</Text>
-                  <Text style={{ color: best ? th.accentText : th.text, fontSize: 15, fontWeight: "900" }}>{v.toFixed(1)}</Text>
-                  {best && <Text style={{ color: th.accentText, fontSize: 10, fontWeight: "800" }}>{t.bestGw}</Text>}
-                </View>
-              );
-            })}
-          </View>
-        </View>
-      ))}
-      <Text style={{ color: th.muted, fontSize: 11, lineHeight: 16, textAlign: align }}>{t.chipExpiry}</Text>
-    </Card>
-  );
-
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: th.bg }}>
       <ScrollView contentContainerStyle={styles.wrap}>
@@ -192,6 +169,7 @@ export default function Result() {
           </View>
         </View>
 
+        <ChipAdviceCard onPress={openPlayer} />
         <PlansCard />
         <CaptainCard />
 
@@ -221,7 +199,6 @@ export default function Result() {
           </View>
         )}
 
-        <ChipCard />
         <SourcesCard />
 
         <Text style={[styles.note, { color: th.muted, textAlign: align }]}>
