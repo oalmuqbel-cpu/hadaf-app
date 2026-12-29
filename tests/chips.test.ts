@@ -1,9 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { analyse } from "../src/engine/analyse.ts";
+import { analyse, sellingPrice } from "../src/engine/analyse.ts";
 import { assignWeeks, bestSquad } from "../src/engine/chips.ts";
-import { chipsLeft, chooseChips, importTeam } from "../src/engine/fplApi.ts";
+import { buyPrices, chipsLeft, chooseChips, importTeam } from "../src/engine/fplApi.ts";
 import { bestLineup, indexPlayers, validateSquad } from "../src/engine/optimizer.ts";
 import type { Chip, PredictionsFile } from "../src/engine/types.ts";
 
@@ -93,4 +93,27 @@ test("after a free hit the import uses the squad from the week before", async ()
   assert.equal(team.playerIds[0], 10);
   assert.equal(team.bank, 1);
   assert.ok(!team.chipsLeft!.includes("freehit"));
+});
+
+test("selling price returns half of a rise and all of a fall", () => {
+  assert.equal(sellingPrice(5.0, 5.3), 5.1);
+  assert.equal(sellingPrice(5.0, 5.4), 5.2);
+  assert.equal(sellingPrice(5.0, 4.8), 4.8);
+});
+
+test("buy price is the last real transfer in, else the opening price", () => {
+  const t = (id: number, cost: number, event: number) => ({ element_in: id, element_in_cost: cost, event, time: `2026-10-${10 + event}T00:00:00Z` });
+  const el = new Map([[3, { nowCost: 6.2, costChangeStart: 0.7 }]]) as any;
+  const rows = [t(1, 60, 9), t(1, 55, 4), t(2, 70, 5)];
+  assert.deepEqual(buyPrices([1, 2, 3], rows, [5], 1, el), { 1: 6, 3: 5.5 });
+  assert.deepEqual(buyPrices([3], rows, [], 4, el), {});
+});
+
+test("paper profit is not spendable", () => {
+  const buyPrices = Object.fromEntries(squad.playerIds.map((id: number) => [id, idx.get(id)!.price - 1]));
+  const r = analyse({ playerIds: squad.playerIds, bank: 0, freeTransfers: 1, chips: ["freehit"], buyPrices }, at(18));
+  const { starters, bench } = r.chipAdvice[0].lineup!;
+  const sell = (id: number) => (squad.playerIds.includes(id) ? sellingPrice(buyPrices[id], idx.get(id)!.price) : idx.get(id)!.price);
+  const budget = squad.playerIds.reduce((s: number, id: number) => s + sell(id), 0);
+  assert.ok([...starters, ...bench].reduce((s, id) => s + sell(id), 0) <= budget + 1e-6);
 });

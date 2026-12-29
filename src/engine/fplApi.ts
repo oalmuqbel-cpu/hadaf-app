@@ -1,4 +1,5 @@
 import { chipExpiry, FIRST_SET_LAST_GW } from "./chips.ts";
+import type { ElementLite } from "./playerDetail.ts";
 import type { Chip, SquadInput } from "./types.ts";
 
 const BASE = "https://fantasy.premierleague.com/api";
@@ -29,19 +30,36 @@ export function chooseChips(ticked: Chip[], left: Chip[] | null): Pick<ImportedT
   return { chips: ticked.filter((c) => left.includes(c)), chipsUsed: ticked.filter((c) => !left.includes(c)), chipsDetected: false };
 }
 
+interface TransferRow { element_in: number; element_in_cost: number; event: number; time: string }
+
+/** What the user paid: the last transfer in, or the season's opening price for a player held since GW1. */
+export function buyPrices(ids: number[], transfers: TransferRow[], freeHitGws: number[], startedGw: number, elements?: Map<number, ElementLite>): Record<number, number> {
+  const out: Record<number, number> = {};
+  // Free hit signings are handed back after the gameweek, so they are not purchases.
+  const kept = transfers.filter((t) => !freeHitGws.includes(t.event)).sort((a, b) => a.time.localeCompare(b.time));
+  for (const id of ids) {
+    const bought = kept.filter((t) => t.element_in === id).at(-1);
+    const el = elements?.get(id);
+    if (bought) out[id] = bought.element_in_cost / 10;
+    else if (el && startedGw === 1) out[id] = Math.round((el.nowCost - el.costChangeStart) * 10) / 10;
+  }
+  return out;
+}
+
 /**
  * Import a manager's squad from the public endpoints. Picks become public only after a
  * deadline, so we read the last started gameweek; transfers made since then are not visible
  * and must be edited by the user.
  */
-export async function importTeam(entryId: number, nextGameweek: number, fetchFn: typeof fetch = fetch): Promise<ImportedTeam> {
+export async function importTeam(entryId: number, nextGameweek: number, fetchFn: typeof fetch = fetch, elements?: Map<number, ElementLite>): Promise<ImportedTeam> {
   const gw = nextGameweek - 1;
   const picksOf = (g: number) => fetchFn(`${BASE}/entry/${entryId}/event/${g}/picks/`);
-  const [entryRes, picksRes, historyRes] = await Promise.all([
+  const [entryRes, picksRes, historyRes, transfersRes] = await Promise.all([
     fetchFn(`${BASE}/entry/${entryId}/`),
     picksOf(gw),
-    // Only used to know which chips are left: the import works without it.
+    // Only for the chips left and the selling prices: the import works without them.
     fetchFn(`${BASE}/entry/${entryId}/history/`).catch(() => null),
+    fetchFn(`${BASE}/entry/${entryId}/transfers/`).catch(() => null),
   ]);
   if (entryRes.status === 404) throw new Error("team_not_found");
   if (!entryRes.ok || !picksRes.ok) throw new Error("fpl_unavailable");
@@ -55,10 +73,14 @@ export async function importTeam(entryId: number, nextGameweek: number, fetchFn:
     picks = await before.json();
   }
   const history = historyRes?.ok ? await historyRes.json().catch(() => null) : null;
+  const transfers = transfersRes?.ok ? await transfersRes.json().catch(() => null) : null;
+  const playerIds: number[] = picks.picks.map((p: { element: number }) => p.element);
+  const freeHits = (history?.chips ?? []).filter((c: { name: string }) => c.name === "freehit").map((c: { event: number }) => c.event);
   return {
     teamName: entry.name,
     overallRank: entry.summary_overall_rank ?? null,
-    playerIds: picks.picks.map((p: { element: number }) => p.element),
+    playerIds,
+    buyPrices: Array.isArray(transfers) ? buyPrices(playerIds, transfers, freeHits, entry.started_event ?? 0, elements) : undefined,
     bank: (picks.entry_history?.bank ?? 0) / 10,
     freeTransfers: 1,
     fromGameweek: gw,

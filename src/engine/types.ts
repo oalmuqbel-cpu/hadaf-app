@@ -72,6 +72,7 @@ export interface SquadInput {
   bank: number;          // millions
   freeTransfers: number; // 0..5
   chips?: Chip[];        // chips the user says are still available
+  buyPrices?: Record<number, number>; // millions paid per player; missing = unknown, sold at the current price
 }
 
 export interface Lineup {
