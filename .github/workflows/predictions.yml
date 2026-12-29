@@ -1,0 +1,55 @@
+# Recalculates expected points and commits assets/data/predictions.json, which installed apps load by themselves.
+name: Refresh predictions
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: predictions
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.13", cache: pip, cache-dependency-path: model/requirements.txt }
+      - uses: actions/setup-node@v6
+        with: { node-version: 24, cache: npm }
+      - run: pip install -r model/requirements.txt
+      # This season's results and the finished seasons, so a run only downloads what is new.
+      - uses: actions/cache@v4
+        with:
+          path: |
+            model/data/live
+            model/data/raw
+          key: fpl-${{ github.run_id }}
+          restore-keys: fpl-
+      - name: Download past seasons
+        working-directory: model
+        run: python -c "from fpl_intel.ingest import historical as h; [h.download(s) for s in h.SEASONS_WITH_XG if s != '2026-27']"
+      - name: Collect live data
+        working-directory: model
+        run: python scripts/collect.py
+      - name: Top 100 managers (once per gameweek; shown only, so a failure does not stop the refresh)
+        working-directory: model
+        continue-on-error: true
+        run: |
+          gw=$(python -c "import json; print(next(e['id'] for e in json.load(open('data/live/bootstrap_latest.json'))['events'] if e['is_next']) - 1)")
+          [ -f "data/live/top100_gw$gw.json" ] || python scripts/top_managers.py --gw "$gw"
+      - name: Predict and export
+        working-directory: model
+        run: |
+          python scripts/predict_next_gw.py
+          python scripts/export_app_json.py --out ../assets/data/predictions.json
+      # The app's own tests run on the new file: a broken file is never published.
+      - run: npm ci && npm test
+      - name: Publish
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/data/predictions.json
+          git commit -m "Refresh predictions"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 5; done
+          exit 1
