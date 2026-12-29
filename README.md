@@ -3,7 +3,8 @@
 Three steps: enter team ID → Analyse → decision (transfers IN/OUT, captain, vice, lineup on a pitch, bench order, risks, alternatives).
 
 - Engine (`src/engine/`): lineup and transfer search (0-2 transfers, hits, budget, 3-per-club), pure TypeScript, unit-tested on real model output.
-- Predictions: `assets/data/predictions.json` is real output of the Python model (fpl-intel). Set `expo.extra.predictionsUrl` in app.json to a hosted file to refresh without an app update.
+- Predictions: `assets/data/predictions.json` is real output of the Python model (fpl-intel). Commit a newer file to `main` and installed apps load it within about 5 minutes (`expo.extra.predictionsUrl`); no build needed.
+- Live data (`src/engine/live.ts`): injuries, suspensions and prices are read from the game on opening, every 60 seconds and before each analysis.
 - Arabic/English, light/dark.
 
 ```bash
