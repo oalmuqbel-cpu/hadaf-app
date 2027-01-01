@@ -2105,6 +2105,52 @@
    "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-gameweek-19-team-news-thursdays-live-injury-updates",
    "date": "2026-12-30",
    "avail": 0.25
+  },
+  {
+   "team": "LIV",
+   "player": "Virgil",
+   "ar": "مدرب ليفربول إيراولا: صعب جداً يلعب أمام كوفنتري وما تدرب بشكل كامل.",
+   "en": "Liverpool manager Iraola: very difficult that he plays against Coventry; has not trained properly.",
+   "source": "Fantasy Football Scout",
+   "url": "https://www.sportsmole.co.uk/football/liverpool/injury-news/news/iraola-expecting-three-returns-and-four-boosts-for-liverpool-coventry_612306.html",
+   "date": "2026-12-30",
+   "avail": 0.1
+  },
+  {
+   "team": "LIV",
+   "player": "Gakpo",
+   "ar": "مدرب ليفربول إيراولا: عنده فرصة يلعب، بس ما يقدر يأكد.",
+   "en": "Liverpool manager Iraola: has a chance, but he cannot assure it.",
+   "source": "Fantasy Football Scout",
+   "url": "https://www.sportsmole.co.uk/football/liverpool/injury-news/news/iraola-expecting-three-returns-and-four-boosts-for-liverpool-coventry_612306.html",
+   "date": "2026-12-30"
+  },
+  {
+   "team": "LIV",
+   "player": "Barcola",
+   "ar": "مدرب ليفربول إيراولا: اللاعب قال إنه شد عضلي بسيط وليس إصابة.",
+   "en": "Liverpool manager Iraola: the player said it was cramp, not an injury.",
+   "source": "Fantasy Football Scout",
+   "url": "https://www.sportsmole.co.uk/football/liverpool/injury-news/news/iraola-expecting-three-returns-and-four-boosts-for-liverpool-coventry_612306.html",
+   "date": "2026-12-30"
+  },
+  {
+   "team": "LIV",
+   "player": "Munoz",
+   "ar": "مدرب ليفربول إيراولا: غاب بسبب المرض ويأمل يتعافى.",
+   "en": "Liverpool manager Iraola: missed out ill; hopes he recovers.",
+   "source": "Fantasy Football Scout",
+   "url": "https://www.sportsmole.co.uk/football/liverpool/injury-news/news/iraola-expecting-three-returns-and-four-boosts-for-liverpool-coventry_612306.html",
+   "date": "2026-12-30"
+  },
+  {
+   "team": "MUN",
+   "player": "Cunha",
+   "ar": "مدرب يونايتد بوتشيتينو: يتدرب لوحده وما رجع مع المجموعة.",
+   "en": "Man Utd manager Pochettino: training individually, not yet with the group.",
+   "source": "Fantasy Football Scout",
+   "url": "https://www.newsbeep.com/866319/",
+   "date": "2026-12-30"
   }
  ]
 }
